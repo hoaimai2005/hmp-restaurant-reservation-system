@@ -1,0 +1,68 @@
+﻿ID,Tên món,Danh mục,Giá (VNĐ),Mô tả,Đường dẫn ảnh
+1,Khoai Tây Chiên,Món khai vị,55000,Khoai tây chiên vàng giòn (French Fries),/menu/1_Khoai Tây Chiên.png
+2,Bắp Mỹ Xào Bơ,Món khai vị,65000,Bắp Mỹ xào bơ thơm béo (Buttered American Sweet Corn),/menu/2_Bắp Mỹ Xào Bơ.png
+3,Chả Giò Giòn An Nam,Món khai vị,125000,Chả giò tôm thịt chiên giòn kèm nước chấm đặc biệt (An Nam's Fried Spring Rolls),/menu/3_Chả Giò Giòn An Nam.png
+4,Xà Lách Dầu Giấm,Món khai vị,75000,Xà lách tươi trộn sốt dầu giấm (Mixed Green Salad with Vinaigrette),/menu/4_Xà Lách Dầu Giấm.png
+5,Xà Lách Cá Ngừ,Món khai vị,115000,Xà lách trộn cá ngừ thanh mát (Tuna Salad),/menu/5_Xà Lách Cá Ngừ.png
+6,Gỏi Hoa Chuối Tôm Thịt,Món khai vị,135000,Gỏi hoa chuối trộn tôm thịt (Vietnamese Banana Blossom Salad with Shrimp & Pork),/menu/6_Gỏi Hoa Chuối Tôm Thịt.png
+7,Rau Muống Xào Tỏi (Luộc),Món rau,65000,Rau muống xào tỏi hoặc luộc (Stir-fried / Boiled Morning Glory),/menu/7_Rau Muống Xào Tỏi.jpg
+8,Cải Thìa Xào Nấm,Món rau,75000,Cải thìa xào nấm hương (Stir-fried Baby Bok Choy with Mushrooms),/menu/8_Cải Thìa Xào Nấm.png
+9,Nụ Bí Non Xào Tỏi,Món rau,75000,Nụ bí non xào tỏi thơm giòn (Stir-fried Young Squash Buds with Garlic),/menu/9_Nụ Bí Non Xào Tỏi.png
+10,Mồng Tơi Xào Tỏi (Luộc),Món rau,65000,Rau mồng tơi xào tỏi hoặc luộc (Stir-fried / Boiled Malabar Spinach),/menu/10_Mồng Tơi Xào Tỏi.png
+11,Rau Tập Tàng Xào Tỏi (Luộc),Món rau,65000,Rau tập tàng theo mùa xào tỏi hoặc luộc (Seasonal Mixed Greens),/menu/11_Rau Tập Tàng Xào Tỏi.png
+12,Rau Lang Xào Tỏi (Luộc),Món rau,65000,Rau lang xào tỏi hoặc luộc (Stir-fried / Boiled Sweet Potato Leaves),/menu/12_Rau Lang Xào Tỏi.png
+13,Ba Chỉ Luộc Dưa Giá Mắm Tôm Chua,Món heo,135000,Ba chỉ heo luộc ăn kèm dưa giá và mắm tôm chua,/menu/13_Ba Chỉ Luộc Dưa Giá Mắm Tôm Chua.png
+14,Thịt Kho Ruốc Sả,Món heo,135000,Thịt ba chỉ kho mắm ruốc sả ớt đậm đà,/menu/14_Thịt Kho Ruốc Sả.png
+15,Thịt Rang Cháy Cạnh,Món heo,135000,Thịt ba chỉ rang cháy cạnh thơm lừng,/menu/15_Thịt Rang Cháy Cạnh.png
+16,Nọng Heo Cháy Tỏi,Món heo,145000,Nọng heo chiên giòn cháy tỏi,/menu/16_Nọng Heo Cháy Tỏi.png
+17,Ba Rọi Giòn Da Mắm Tắc,Món heo,145000,Ba rọi quay giòn bì chấm mắm tắc chua cay,/menu/17_Ba Rọi Giòn Da Mắm Tắc.png
+18,Sườn Non Kho Tộ,Món heo,155000,Sườn non kho tộ đất đậm vị,/menu/18_Sườn Non Kho Tộ.png
+19,Bò Xào Hành Cần,Món bò,165000,Thịt bò xào hành tây và cần tây (Stir-fried Beef with Celery & Onions),/menu/19_Bò Xào Hành Cần.png
+20,Bò Cháy Tỏi,Món bò,225000,Thịt bò áp chảo cháy tỏi vàng (Crispy Beef with Golden Garlic),/menu/20_Bò Cháy Tỏi.png
+21,Bò Lúc Lắc,Món bò,195000,Bò lúc lắc ăn kèm khoai tây chiên (Shaking Beef with French Fries),/menu/21_Bò lúc lắc ăn kèm khoai tây chiên.png
+22,Steak Bò Mỹ Sốt Tiêu,Món bò,275000,Steak bò Mỹ sốt tiêu xanh (American Beef Steak with Peppercorn Sauce),/menu/22_Steak bò Mỹ sốt tiêu xanh .png
+23,Lòng Gà Xào Mướp Hương,Món gà,115000,Lòng gà xào mướp hương ngọt thanh (Stir-fried Chicken Giblets with Luffa Gourd),/menu/23_Lòng Gà Xào Mướp Hương.png
+24,Gà Chiên Mắm,Món gà,165000,Gà chiên giòn xóc nước mắm tỏi (Fried Chicken with Fish Sauce),/menu/24_Gà Chiên Mắm.png
+25,Gà Rang Muối,Món gà,165000,Gà rang muối sả lá chanh (Crispy Salt & Pepper Chicken),/menu/25_Gà Rang Muối.png
+26,Gà Kho Sả Ớt,Món gà,155000,Gà ta kho sả ớt đậm đà (Braised Chicken with Lemongrass & Chili),/menu/26_Gà Kho Sả Ớt.png
+27,Gà Kho Gừng,Món gà,155000,Gà ta kho gừng ấm bụng (Vietnamese Braised Chicken with Ginger),/menu/27_Gà Kho Gừng.png
+28,Gà Hấp Hành Nguyên Con,Món gà,445000,Gà ta hấp hành nguyên con (Whole Steamed Chicken with Spring Onions),/menu/28_Gà Hấp Hành Nguyên Con.png
+29,Cá Nục Kho Hành Ớt,Món cá,95000,Cá nục kho hành ớt mềm rục (Mackerel Scad Braised with Onion & Chili),/menu/29_Cá Nục Kho Hành Ớt.png
+30,Cá Bống Kho Tộ,Món cá,99000,Cá bống kho tộ truyền thống (Gobies Fish Braised in Claypot),/menu/30_Cá Bống Kho Tộ.png
+31,Cá Bông Lau Kho Tộ,Món cá,125000,Cá bông lau kho tộ béo ngậy (Braised Basa Fish in Claypot),/menu/31_Cá Bông Lau Kho Tộ.png
+32,Cá Cam Chiên Sốt Cà,Món cá,135000,Cá cam chiên sốt cà chua (Pan-fried Yellowtail with Tomato Sauce),/menu/32_Cá Cam Chiên Sốt Cà.png
+33,Cá Thu Kho Tiêu Xanh,Món cá,155000,Cá thu kho tiêu xanh thơm nồng (Mackerel Braised with Green Peppercorn),/menu/33_Cá Thu Kho Tiêu Xanh.png
+34,Cá Thu Chiên Sốt Cà,Món cá,175000,Cá thu chiên sốt cà chua (Fried Mackerel with Tomato Sauce),/menu/34_Cá Thu Chiên Sốt Cà.png
+35,Tôm Bạc Hấp,Tôm sú,175000,Tôm bạc hấp bia sả tươi ngọt (Steamed White Shrimp),/menu/35_Tôm Bạc Hấp.png
+36,Tôm Sú Hấp,Tôm sú,195000,Tôm sú hấp giữ trọn vị ngọt (Steamed Tiger Prawns),/menu/36_Tôm Sú Hấp.png
+37,Mực Ống Hấp,Mực,175000,Mực ống tươi hấp gừng hành (Steamed Squid),/menu/37_Mực Ống Hấp.png
+38,Mực Xào Hành Cần,Mực,175000,Mực xào hành cần tây thơm giòn (Stir-fried Squid with Scallions & Celery),/menu/38_Mực Xào Hành Cần.png
+39,Canh Cua Cà Pháo,Món canh,115000,Canh cua đồng mồng tơi mướp kèm cà pháo mắm tôm (Rice Field Crab Soup with Pickle Eggplant),/menu/39_Canh Cua Cà Pháo.png
+40,Canh Cải Cá Rô,Món canh,115000,Canh cải xanh nấu cá rô đồng (Mustard Greens Soup with Tilapia),/menu/40_Canh Cải Cá Rô.png
+41,Canh Nghêu Rau Muống,Món canh,115000,Canh nghêu nấu rau muống thanh mát (Clam Soup with Morning Glory),/menu/41_Canh Nghêu Rau Muống.png
+42,Canh Chua Nghêu,Món canh,115000,Canh chua nghêu thì là cà chua (Sweet and Sour Clam Soup),/menu/42_Canh Chua Nghêu.png
+43,Canh Nghêu Rau Mồng Tơi,Món canh,115000,Canh nghêu nấu rau mồng tơi (Clam Soup with Malabar Spinach),/menu/43_Canh Nghêu Rau Mồng Tơi.png
+44,Canh Rau Tập Tàng Nấu Tôm,Món canh,115000,Canh rau tập tàng nấu tôm tươi (Mixed Seasonal Vegetable Soup with Shrimp),/menu/44_Canh Rau Tập Tàng Nấu Tôm.png
+45,Lẩu Hải Sản (Lớn),Lẩu,335000,Nồi lẩu hải sản tươi sống cỡ lớn (Seafood Hot Pot),/menu/45_Lẩu Hải Sản (Lớn).png
+46,Lẩu Hải Sản (Nhỏ),Lẩu,200000,Nồi lẩu hải sản tươi sống cỡ nhỏ (Seafood Hot Pot),/menu/46_Lẩu Hải Sản (Nhỏ).png
+47,Lẩu Thái (Lớn),Lẩu,365000,Nồi lẩu Thái Tom Yum chua cay cỡ lớn (Thai Tom Yum Hot Pot),/menu/47_Lẩu Thái (Lớn).png
+48,Lẩu Thái (Nhỏ),Lẩu,250000,Nồi lẩu Thái Tom Yum chua cay cỡ nhỏ (Thai Tom Yum Hot Pot),/menu/48_Lẩu Thái (Nhỏ).png
+49,Cơm Niêu Cháy,Cơm niêu,35000,Cơm niêu đất nung có lớp cháy vàng giòn (Claypot Rice with Crispy Crust),/menu/49_Cơm Niêu Cháy.png
+50,Cơm Niêu Đất,Cơm niêu,30000,Cơm trắng dẻo thơm nấu niêu đất truyền thống (Claypot Rice),/menu/50_Cơm Niêu Đất.png
+51,Cơm Trắng Lớn,Cơm niêu,40000,Thố cơm trắng lớn phục vụ gia đình (Steamed Rice Large),/menu/51_Cơm Trắng Lớn.png
+52,Cơm Chiên Dương Châu,Cơm niêu,125000,Cơm chiên Dương Châu đầy đủ topping (Yangzhou Fried Rice),/menu/52_Cơm Chiên Dương Châu.png
+53,Cơm Chiên Hải Sản,Cơm niêu,135000,Cơm chiên hải sản tôm mực (Seafood Fried Rice),/menu/53_Cơm Chiên Hải Sản.png
+54,Cơm Chiên Trứng,Cơm niêu,115000,Cơm chiên trứng vàng tơi (Egg Fried Rice),/menu/54_Cơm Chiên Trứng.png
+55,Cà Pháo Mắm Tôm,Món ăn khác,15000,Cà pháo muối giòn kèm mắm tôm (Pickled Eggplant with Shrimp Paste),/menu/55_Cà Pháo Mắm Tôm.png
+56,Dưa Giá,Món ăn khác,20000,Dưa giá muối chua giòn (Pickled Bean Sprouts),/menu/56_Dưa Giá.png
+57,Nước Suối (Aquafina 500ml),Thức uống / Nước ép,15000,Nước khoáng tinh khiết Aquafina chai 500ml,/menu/57_Nước Suối (Aquafina 500ml).png
+58,Nước Ngọt (Pepsi / Pepsi Light / 7Up / Mirinda / Sting / Soda),Thức uống / Nước ép,18000,Các loại nước ngọt giải khát ướp lạnh,/menu/58_Nước Ngọt (Pepsi _ Pepsi Light _ 7Up _ Mirinda _ Sting _ Soda).png
+59,Bò Húc / Red Bull,Thức uống / Nước ép,25000,Nước tăng lực Red Bull ướp lạnh,/menu/59_Bò Húc _ Red Bull.png
+60,An Nam Breeze (Ly),Thức uống / Nước ép,40000,"Soda chanh, chanh dây bạc hà thanh mát (Signature An Nam Soda Glass)",/menu/60_An Nam Breeze (Ly).png
+61,"Nước Ép / Nước Chanh (Chanh, Chanh Dây, Cam, Cà Rốt, Thơm, Dưa Hấu)",Thức uống / Nước ép,35000,Nước ép trái cây tươi nguyên chất theo mùa,"/menu/61_Nước Ép _ Nước Chanh (Chanh, Chanh Dây, Cam, Cà Rốt, Thơm, Dưa Hấu).png"
+62,Dừa Trái,Thức uống / Nước ép,40000,Dừa xiêm tươi nguyên trái mát ngọt (Fresh Coconut),/menu/62_Dừa Trái.png
+63,Bia Larue (Chai/Lon),Bia - Rượu,20000,Bia Larue ướp lạnh (Bottle/Can),/menu/63_Bia Larue (Chai_Lon).png
+64,Bia Tiger Nâu (Chai/Lon),Bia - Rượu,22000,Bia Tiger Nâu ướp lạnh (Bottle/Can),/menu/64_Bia Tiger Nâu (Chai_Lon).png
+65,Bia Tiger Crystal (Chai/Lon),Bia - Rượu,24000,Bia Tiger Crystal ướp lạnh (Bottle/Can),/menu/65_Bia Tiger Crystal (Chai_Lon).png
+66,Bia Heineken (Chai/Lon),Bia - Rượu,25000,Bia Heineken ướp lạnh (Bottle/Can),/menu/66_Bia Heineken (Chai_Lon).png
+67,Chamiju Original Soju,Bia - Rượu,120000,Rượu Soju Hàn Quốc truyền thống,/menu/67_Chamiju Original Soju.png

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cơm Niêu An Nam | Hệ Thống Đặt Bàn & Đặt Món Trước{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clay: {
+                            DEFAULT: '#3B1A14',
+                            dark: '#2A110C',
+                            light: '#4E241D'
+                        },
+                        terracotta: {
+                            DEFAULT: '#9E3B28',
+                            dark: '#832E1D',
+                            light: '#B54934'
+                        },
+                        warm: {
+                            bg: '#F8F6F3',
+                            card: '#FFFFFF',
+                            border: '#EBE5DF',
+                            text: '#2A2421',
+                            muted: '#786F6A'
+                        },
+                        state: {
+                            availableBg: '#EAF5EC',
+                            availableText: '#228B45',
+                            holdingBg: '#FDF6E7',
+                            holdingText: '#C87A14',
+                            occupiedBg: '#FDECEE',
+                            occupiedText: '#C83838',
+                            completedBg: '#F4EEFB',
+                            completedText: '#7E3BB0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Clay & Terracotta Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/annam.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-[#F8F6F3] text-[#2A2421] flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar (#3B1A14 Nâu Đất Nung) -->
+    <header class="bg-[#3B1A14] text-white shadow-xl sticky top-0 z-50 border-b border-[#4E241D]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo & Brand Info -->
+                <a href="{{ url_for('client.index') }}" class="flex items-center space-x-3 group">
+                    <img src="/assets/image/logo.jpg" alt="Logo Cơm Niêu An Nam" class="w-12 h-12 rounded-xl object-cover shadow-lg border border-[#B54934] group-hover:scale-105 transition-transform duration-200">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-2xl font-black tracking-wider uppercase">Cơm Niêu An Nam</span>
+                            <span class="text-[10px] bg-[#9E3B28]/40 text-amber-200 border border-[#9E3B28] px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider">Đà Nẵng</span>
+                        </div>
+                        <p class="text-xs text-[#EBE5DF]/80 tracking-wide hidden sm:block">Ẩm Thực Cơm Niêu Đất Nung Truyền Thống</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-3">
+                    <a href="{{ url_for('client.index') }}" 
+                       class="px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-white/10 transition-colors {{ 'bg-white/15 text-white font-bold' if request.endpoint == 'client.index' else 'text-[#EBE5DF]' }}">
+                        <i class="fa-solid fa-house mr-1.5 opacity-80"></i>Trang chủ
+                    </a>
+                    <a href="{{ url_for('client.booking_page') }}" 
+                       class="px-4 py-2 rounded-xl text-sm font-bold bg-[#9E3B28] hover:bg-[#832E1D] text-white shadow-md transition-all hover:shadow-[#9E3B28]/30">
+                        <i class="fa-solid fa-chair mr-1.5"></i>Đặt Bàn 2D
+                    </a>
+                    <a href="{{ url_for('client.full_menu') }}" 
+                       class="px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-white/10 transition-colors {{ 'bg-white/15 text-white font-bold' if request.endpoint == 'client.full_menu' else 'text-[#EBE5DF]' }}">
+                        <i class="fa-solid fa-utensils mr-1.5 opacity-80"></i>Thực Đơn Số
+                    </a>
+                    <a href="{{ url_for('client.lookup') }}" 
+                       class="px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-white/10 transition-colors {{ 'bg-white/15 text-white font-bold' if request.endpoint == 'client.lookup' else 'text-[#EBE5DF]' }}">
+                        <i class="fa-solid fa-magnifying-glass mr-1.5 opacity-80"></i>Tra Cứu Đơn
+                    </a>
+                </nav>
+
+                <!-- Staff / Admin Login -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    {% if current_user and current_user.is_authenticated %}
+                    <div class="flex items-center space-x-2 bg-[#2A110C] border border-[#4E241D] px-3.5 py-2 rounded-xl text-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <a href="{{ url_for('admin.bookings_list') }}" class="text-[#EBE5DF] hover:text-white font-medium">
+                            {{ current_user.full_name }} ({{ current_user.role }})
+                        </a>
+                        <a href="{{ url_for('admin.logout') }}" class="text-rose-400 hover:text-rose-300 ml-2" title="Đăng xuất">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        </a>
+                    </div>
+                    {% else %}
+                    <a href="{{ url_for('admin.login') }}" class="text-sm text-[#EBE5DF] hover:text-white font-bold px-4 py-2 rounded-xl border border-[#4E241D] hover:border-slate-400 transition-colors">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i>Đăng Nhập
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button type="button" id="mobileMenuBtn" class="text-[#EBE5DF] hover:text-white focus:outline-none p-2 rounded-xl hover:bg-white/10">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-[#4E241D] bg-[#3B1A14] px-4 pt-2 pb-4 space-y-2">
+            <a href="{{ url_for('client.index') }}" class="block px-3 py-2 rounded-lg text-base font-medium text-[#EBE5DF] hover:bg-white/10">
+                <i class="fa-solid fa-house mr-2"></i>Trang chủ
+            </a>
+            <a href="{{ url_for('client.booking_page') }}" class="block px-3 py-2 rounded-lg text-base font-bold bg-[#9E3B28] text-white">
+                <i class="fa-solid fa-chair mr-2"></i>Đặt Bàn 2D & Đặt Món
+            </a>
+            <a href="{{ url_for('client.full_menu') }}" class="block px-3 py-2 rounded-lg text-base font-medium text-[#EBE5DF] hover:bg-white/10">
+                <i class="fa-solid fa-utensils mr-2"></i>Thực Đơn Số
+            </a>
+            <a href="{{ url_for('client.lookup') }}" class="block px-3 py-2 rounded-lg text-base font-medium text-[#EBE5DF] hover:bg-white/10">
+                <i class="fa-solid fa-magnifying-glass mr-2"></i>Tra Cứu Đơn
+            </a>
+            <div class="pt-2 border-t border-[#4E241D] flex justify-between items-center text-xs text-amber-200">
+                <span><i class="fa-solid fa-phone mr-1"></i>078 866 1233</span>
+                <a href="{{ url_for('admin.login') }}" class="text-[#EBE5DF] underline">Đăng nhập Quản trị</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Flash Alert Notifications -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 w-full">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-4 rounded-2xl border flex items-center justify-between text-sm shadow-sm
+                        {% if category == 'success' %} bg-[#EAF5EC] border-[#228B45]/30 text-[#228B45]
+                        {% elif category == 'danger' %} bg-[#FDECEE] border-[#C83838]/30 text-[#C83838]
+                        {% elif category == 'warning' %} bg-[#FDF6E7] border-[#C87A14]/30 text-[#C87A14]
+                        {% else %} bg-[#F4EEFB] border-[#7E3BB0]/30 text-[#7E3BB0] {% endif %}">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid 
+                                {% if category == 'success' %} fa-circle-check text-[#228B45]
+                                {% elif category == 'danger' %} fa-circle-exclamation text-[#C83838]
+                                {% elif category == 'warning' %} fa-triangle-exclamation text-[#C87A14]
+                                {% else %} fa-circle-info text-[#7E3BB0] {% endif %} text-lg"></i>
+                            <span class="font-medium">{{ message }}</span>
+                        </div>
+                        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-600">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Dynamic Content -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Footer (#3B1A14 Nâu Đất Nung) -->
+    <footer class="bg-[#3B1A14] text-white border-t border-[#4E241D] mt-16 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Col 1: Brand -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <img src="/assets/image/logo.jpg" alt="Logo Cơm Niêu An Nam" class="w-10 h-10 rounded-xl object-cover border border-[#B54934]">
+                        <span class="text-xl font-bold tracking-wide">CƠM NIÊU AN NAM</span>
+                    </div>
+                    <p class="text-[#EBE5DF]/80 text-sm leading-relaxed max-w-md">
+                        Nhà hàng Cơm Niêu An Nam Quán tự hào gìn giữ tinh hoa ẩm thực truyền thống Việt Nam. Từng niêu cơm đất nung cháy giòn cùng các món ăn kho tộ, canh rau dân dã mang lại hương vị ấm cúng trọn vẹn như bếp cơm gia đình.
+                    </p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <a href="https://www.facebook.com/comnieuannam" target="_blank" class="w-9 h-9 rounded-full bg-[#2A110C] hover:bg-[#9E3B28] flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://zalo.me/0788661233" target="_blank" class="w-9 h-9 rounded-full bg-[#2A110C] hover:bg-[#9E3B28] flex items-center justify-center transition-colors font-bold text-xs">
+                            Zalo
+                        </a>
+                        <a href="tel:0788661233" class="w-9 h-9 rounded-full bg-[#2A110C] hover:bg-[#9E3B28] flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-phone text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h3 class="text-sm font-bold tracking-wider uppercase text-amber-200 mb-4">Liên Kết Nhanh</h3>
+                    <ul class="space-y-2 text-sm text-[#EBE5DF]/80">
+                        <li><a href="{{ url_for('client.booking_page') }}" class="hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-xs mr-2 text-amber-500/70"></i>Đặt Bàn 2D Trực Tuyến</a></li>
+                        <li><a href="{{ url_for('client.full_menu') }}" class="hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-xs mr-2 text-amber-500/70"></i>Khám Phá Thực Đơn</a></li>
+                        <li><a href="{{ url_for('client.lookup') }}" class="hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-xs mr-2 text-amber-500/70"></i>Tra Cứu Lịch Hẹn</a></li>
+                        <li><a href="{{ url_for('admin.login') }}" class="hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-xs mr-2 text-amber-500/70"></i>Cổng Nhân Viên & Quản Lý</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact & Info -->
+                <div>
+                    <h3 class="text-sm font-bold tracking-wider uppercase text-amber-200 mb-4">Thông Tin Liên Hệ</h3>
+                    <ul class="space-y-3 text-sm text-[#EBE5DF]/80">
+                        <li class="flex items-start space-x-2.5">
+                            <i class="fa-solid fa-location-dot mt-1 text-amber-400 shrink-0"></i>
+                            <span>{{ restaurant_info.address }}</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fa-solid fa-phone text-amber-400 shrink-0"></i>
+                            <a href="tel:{{ restaurant_info.hotline }}" class="hover:text-white font-semibold">{{ restaurant_info.hotline }}</a>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fa-solid fa-envelope text-amber-400 shrink-0"></i>
+                            <span>{{ restaurant_info.email }}</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fa-solid fa-clock text-amber-400 shrink-0"></i>
+                            <span>Mở cửa: 10:00 - 22:00 hàng ngày</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="border-t border-[#4E241D] mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#EBE5DF]/60">
+                <p>© {{ current_year }} Cơm Niêu An Nam Quán. All rights reserved.</p>
+                <p class="mt-2 sm:mt-0 flex items-center space-x-4">
+                    <span>Chuẩn VietQR Tự Động</span>
+                    <span>•</span>
+                    <span>Khóa Bàn 15 Phút Chống Xung Đột</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        const btn = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        }
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

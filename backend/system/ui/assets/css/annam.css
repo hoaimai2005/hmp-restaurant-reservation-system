@@ -1,0 +1,204 @@
+/* Cơm Niêu An Nam - Clay & Terracotta Commercial Theme */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+
+:root {
+  --color-primary: #3B1A14;       /* Nâu đất nung đậm */
+  --color-accent: #9E3B28;        /* Đỏ gạch nung */
+  --color-accent-hover: #832E1D;
+  --color-bg: #F8F6F3;            /* Màu kem ấm */
+  --color-surface: #FFFFFF;
+  --color-border: #EBE5DF;        /* Viền gốm mềm */
+  --color-text-main: #2A2421;     /* Màu chữ chính */
+  --color-text-muted: #786F6A;    /* Màu chữ phụ */
+
+  /* State Badges & Table Colors */
+  --color-available-bg: #EAF5EC;
+  --color-available-text: #228B45;
+
+  --color-holding-bg: #FDF6E7;
+  --color-holding-text: #C87A14;
+
+  --color-occupied-bg: #FDECEE;
+  --color-occupied-text: #C83838;
+
+  --color-completed-bg: #F4EEFB;
+  --color-completed-text: #7E3BB0;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  line-height: 1.6;
+}
+
+/* Clay & Terracotta Brand Classes */
+.bg-brand-sidebar, .bg-brand-header {
+  background-color: #3B1A14;
+}
+
+.text-brand-sidebar {
+  color: #3B1A14;
+}
+
+.bg-brand-accent {
+  background-color: #9E3B28;
+}
+
+.hover\:bg-brand-accent:hover {
+  background-color: #832E1D;
+}
+
+.text-brand-accent {
+  color: #9E3B28;
+}
+
+.border-brand-accent {
+  border-color: #9E3B28;
+}
+
+.border-brand-soft {
+  border-color: #EBE5DF;
+}
+
+/* 2D Table Nodes Styling */
+.table-node {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  background-color: #FFFFFF;
+  border: 2px solid #EBE5DF;
+}
+
+.table-node:hover:not(.status-occupied):not(.status-holding) {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 20px -5px rgba(158, 59, 40, 0.2);
+}
+
+.table-node.status-available {
+  border-color: #228B45;
+  background-color: #EAF5EC;
+}
+
+.table-node.status-available .table-badge {
+  background-color: #EAF5EC;
+  color: #228B45;
+  border: 1px solid rgba(34, 139, 69, 0.3);
+}
+
+.table-node.status-holding {
+  border-color: #C87A14;
+  background-color: #FDF6E7;
+  cursor: not-allowed;
+}
+
+.table-node.status-holding .table-badge {
+  background-color: #FDF6E7;
+  color: #C87A14;
+  border: 1px solid rgba(200, 122, 20, 0.3);
+}
+
+.table-node.status-occupied {
+  border-color: #C83838;
+  background-color: #FDECEE;
+  opacity: 0.9;
+  cursor: not-allowed;
+}
+
+.table-node.status-occupied .table-badge {
+  background-color: #FDECEE;
+  color: #C83838;
+  border: 1px solid rgba(200, 56, 56, 0.3);
+}
+
+.table-node.status-reserved {
+  border-color: #9E3B28;
+  background-color: #FBEFEF;
+  cursor: not-allowed;
+}
+
+.table-node.status-reserved .table-badge {
+  background-color: #9E3B28;
+  color: #FFFFFF;
+}
+
+.table-node.table-selected {
+  border: 3px solid #9E3B28 !important;
+  background-color: #FBEAE6 !important;
+  transform: scale(1.04);
+  box-shadow: 0 0 0 4px rgba(158, 59, 40, 0.25) !important;
+}
+
+/* 3D Flip Card for Pre-Order Digital Menu */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1rem;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  background-color: #3B1A14;
+  color: #FFFFFF;
+}
+
+/* VietQR Pulse Ring & Countdown */
+@keyframes pulse-ring {
+  0% { transform: scale(0.97); opacity: 0.85; }
+  50% { transform: scale(1.03); opacity: 0.4; }
+  100% { transform: scale(0.97); opacity: 0.85; }
+}
+
+.countdown-pulse {
+  animation: pulse-ring 2s infinite ease-in-out;
+}
+
+/* Sticky Bottom Summary Bar */
+.sticky-summary {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #EBE5DF;
+  box-shadow: 0 -4px 20px rgba(59, 26, 20, 0.08);
+  z-index: 40;
+}
+
+/* Print Voucher Styling */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-shadow-none {
+    box-shadow: none !important;
+    border: 1px solid #EBE5DF !important;
+  }
+}

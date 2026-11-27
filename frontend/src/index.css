@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-brand: #7f2f22;
+  --color-brand-dark: #4b2119;
+  --color-accent: #a94e3f;
+  --color-cream: #f7f3ed;
+  --color-brown: #795548;
+}
+
+:root {
+  --burgundy: #8b1e2d;
+  --dark: #6d1522;
+  --cream: #f8f3f0;
+  --ink: #2b2b2b;
+  --muted: #777;
+  --border: #e7dfdc;
+  --green: #21865b;
+  font-family: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    font-size: 15px;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: #F8F6F3;
+    color: var(--ink);
+    font-family: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    outline: none;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@import "./styles/client.css";
+@import "./styles/portal.css";
