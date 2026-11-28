@@ -258,6 +258,50 @@ export function AnalyticsPage() {
           </table>
         </div>
       </section>
+      <section className="card table-card report-table">
+        <div className="table-head">
+          <div>
+            <h3>Top 10 món đặt trước bán chạy nhất</h3>
+            <p className="muted">Tổng hợp từ các đơn đặt bàn hợp lệ (Đã xác nhận, Đang phục vụ, Hoàn thành)</p>
+          </div>
+          <Badge tone="brown">Top {(stats?.top_items || []).length}/10 món</Badge>
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th>Tên món</th>
+                <th>Danh mục</th>
+                <th>Tổng số lượng đã đặt trước</th>
+                <th>Doanh thu ước tính</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(stats?.top_items || []).length === 0 ? (
+                <tr>
+                  <td colSpan={5} style={{ textAlign: "center", color: "#786F6A", padding: "24px" }}>
+                    Chưa có dữ liệu món đặt trước từ các đơn hợp lệ.
+                  </td>
+                </tr>
+              ) : (
+                (stats?.top_items || []).map((item, idx) => (
+                  <tr key={`${item.name}-${idx}`}>
+                    <td>
+                      <Badge tone={idx < 3 ? "amber" : "neutral"}>#{item.rank ?? idx + 1}</Badge>
+                    </td>
+                    <td><strong>{item.name}</strong></td>
+                    <td><Badge tone="brown">{item.category || "Món chính"}</Badge></td>
+                    <td><strong>{item.total_qty} phần/ly</strong></td>
+                    <td><strong>{money(item.total_amount)}</strong></td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {contacts.length > 0 && (
         <section className="card table-card report-table" style={{ marginTop: "20px" }}>
           <div className="card-heading">

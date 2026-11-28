@@ -14,7 +14,7 @@ class ClientApiController:
     def get_tables():
         """Retrieve tables with slot status."""
         booking_date = (request.args.get('date') or vn_today_str()).strip()
-        time_slot = (request.args.get('slot') or '11:00-13:00').strip()
+        time_slot = (request.args.get('slot') or '12:00-14:00').strip()
         tables = ClientQueryService.get_slot_tables(booking_date, time_slot)
         return jsonify({
             'success': True,

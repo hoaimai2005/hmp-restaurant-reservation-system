@@ -228,6 +228,9 @@ class ClientBookingService:
         if not table_id or not booking_date or not time_slot:
             return {'success': False, 'message': 'Vui lòng cung cấp đầy đủ bàn, ngày và khung giờ!'}, 400
 
+        if time_slot not in STANDARD_TIME_SLOTS:
+            return {'success': False, 'message': 'Khung giờ không hợp lệ! Vui lòng chọn khung giờ 08:00–22:00 theo hệ thống.'}, 400
+
         try:
             parsed_date = datetime.strptime(booking_date, '%Y-%m-%d').date()
         except ValueError:

@@ -47,11 +47,14 @@ class AdminService:
 
         top_items = db.session.query(
             MenuItem.name,
+            MenuItem.category,
             db.func.sum(BookingItem.quantity).label('total_qty'),
             db.func.sum(BookingItem.subtotal).label('total_amount'),
         ).join(BookingItem, MenuItem.id == BookingItem.menu_item_id)\
+         .join(Booking, Booking.id == BookingItem.booking_id)\
+         .filter(Booking.booking_status.in_([STATUS_CONFIRMED, STATUS_OCCUPIED, STATUS_COMPLETED]))\
          .group_by(MenuItem.id)\
-         .order_by(db.desc('total_qty'))\
+         .order_by(db.desc('total_qty'), db.desc('total_amount'))\
          .limit(ADMIN_CONFIG["top_menu_items_limit"]).all()
 
         return {
@@ -140,11 +143,13 @@ class AdminService:
 
         serialized_top = [
             {
+                'rank': idx + 1,
                 'name': row[0],
-                'total_qty': int(row[1] or 0),
-                'total_amount': float(row[2] or 0.0),
+                'category': row[1] or 'Món chính',
+                'total_qty': int(row[2] or 0),
+                'total_amount': float(row[3] or 0.0),
             }
-            for row in stats.get('top_items', [])
+            for idx, row in enumerate(stats.get('top_items', []))
         ]
         return {
             'period': period,

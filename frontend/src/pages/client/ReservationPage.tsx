@@ -35,7 +35,7 @@ export function ReservationPage({
     let cancelled = false;
     setLoadingTables(true);
     clientApi
-      .getTables(data.date || today, data.time || "11:00-13:00")
+      .getTables(data.date || today, data.time || "12:00-14:00")
       .then((res) => {
         if (cancelled) return;
         if (res.success && Array.isArray(res.tables)) {
@@ -78,7 +78,7 @@ export function ReservationPage({
     setRecommendError(false);
 
     const targetDate = override?.date ?? (data.date || today);
-    const targetTime = override?.time ?? (data.time || "11:00-13:00");
+    const targetTime = override?.time ?? (data.time || "12:00-14:00");
     const guestCount = override?.guests ?? data.guests;
     const zone = override?.area ?? activeArea;
 
@@ -291,7 +291,7 @@ export function ReservationPage({
                   Khung giờ <span style={{ color: "#9E3B28" }}>*</span>
                 </label>
                 <select
-                  value={data.time || "11:00-13:00"}
+                  value={data.time || "12:00-14:00"}
                   onChange={(e) => {
                     const nextTime = e.target.value;
                     if (selectionType === "auto") {

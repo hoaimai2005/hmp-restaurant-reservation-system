@@ -166,7 +166,7 @@ export function ResultPage({
                 <div>
                   <span style={{ fontSize: "13px", color: "#554D48", textTransform: "uppercase", fontWeight: 800 }}>Khung giờ</span>
                   <div style={{ fontSize: "18px", fontWeight: 800, color: "#9E3B28" }}>
-                    {verifiedBooking?.time_slot || data.time || "11:00-13:00"}
+                    {verifiedBooking?.time_slot || data.time || "12:00-14:00"}
                   </div>
                 </div>
               </div>

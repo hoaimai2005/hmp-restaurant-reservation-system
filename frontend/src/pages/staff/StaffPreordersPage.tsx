@@ -163,9 +163,9 @@ export function StaffPreordersPage() {
               <option value="">Tất cả khung giờ (08:00 – 22:00)</option>
               <option value="08:00-10:00">08:00 - 10:00 (Sáng)</option>
               <option value="10:00-12:00">10:00 - 12:00 (Gần trưa)</option>
-              <option value="11:00-13:00">11:00 - 13:00 (Trưa)</option>
-              <option value="13:00-15:00">13:00 - 15:00 (Xế)</option>
-              <option value="15:00-17:00">15:00 - 17:00 (Chiều)</option>
+              <option value="12:00-14:00">12:00 - 14:00 (Trưa)</option>
+              <option value="14:00-16:00">14:00 - 16:00 (Đầu chiều)</option>
+              <option value="16:00-18:00">16:00 - 18:00 (Chiều)</option>
               <option value="18:00-20:00">18:00 - 20:00 (Tối)</option>
               <option value="20:00-22:00">20:00 - 22:00 (Khuya)</option>
             </select>

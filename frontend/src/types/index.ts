@@ -205,7 +205,7 @@ export interface AdminStatsResponse {
     occupancy_rate: number;
     cancel_rate: number;
   }>;
-  top_items: Array<{ name: string; total_qty: number; total_amount: number }>;
+  top_items: Array<{ rank?: number; name: string; category?: string; total_qty: number; total_amount: number }>;
 }
 
 export interface AuditLogEntry {

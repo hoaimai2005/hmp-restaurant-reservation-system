@@ -83,7 +83,7 @@ export function BookingPage({
   const [newPhone, setNewPhone] = useState("");
   const [newEmail, setNewEmail] = useState("");
   const [newDate, setNewDate] = useState(() => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date()));
-  const [newSlot, setNewSlot] = useState("11:00-13:00");
+  const [newSlot, setNewSlot] = useState("12:00-14:00");
   const [newGuests, setNewGuests] = useState(4);
   const [newTableId, setNewTableId] = useState<number>(0);
   const [newNote, setNewNote] = useState("");
@@ -527,9 +527,9 @@ export function BookingPage({
                   <select value={newSlot} onChange={(e) => setNewSlot(e.target.value)} style={{ width: "100%", padding: "9px 12px", borderRadius: "10px", border: "1px solid #e5ded7", background: "#fff" }}>
                     <option value="08:00-10:00">08:00-10:00</option>
                     <option value="10:00-12:00">10:00-12:00</option>
-                    <option value="11:00-13:00">11:00-13:00</option>
-                    <option value="13:00-15:00">13:00-15:00</option>
-                    <option value="15:00-17:00">15:00-17:00</option>
+                    <option value="12:00-14:00">12:00-14:00</option>
+                    <option value="14:00-16:00">14:00-16:00</option>
+                    <option value="16:00-18:00">16:00-18:00</option>
                     <option value="18:00-20:00">18:00-20:00</option>
                     <option value="20:00-22:00">20:00-22:00</option>
                   </select>

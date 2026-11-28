@@ -192,7 +192,7 @@ def _seed_demo_bookings():
             customer_email="minh.tran@gmail.com",
             table_id=t1.id,
             booking_date=demo_date_str,
-            time_slot="11:00-13:00",
+            time_slot="12:00-14:00",
             party_size=4,
             total_menu_amount=450000,
             deposit_amount=190000,

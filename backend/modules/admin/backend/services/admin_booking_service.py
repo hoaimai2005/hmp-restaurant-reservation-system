@@ -94,7 +94,7 @@ class AdminBookingService:
         customer_phone = (data.get('customer_phone') or '').strip()
         customer_email = (data.get('customer_email') or '').strip() or 'walkin@comnieuannam.vn'
         booking_date = (data.get('booking_date') or vn_today_str()).strip()
-        time_slot = (data.get('time_slot') or '11:00-13:00').strip()
+        time_slot = (data.get('time_slot') or '12:00-14:00').strip()
         notes = (data.get('notes') or '').strip() or None
 
         try:

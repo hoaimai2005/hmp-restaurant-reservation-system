@@ -50,7 +50,7 @@ export function ConfirmationPage({
         customer_email: data.email.trim(),
         table_id: data.tableNumericId,
         booking_date: data.date || today,
-        time_slot: data.time || "11:00-13:00",
+        time_slot: data.time || "12:00-14:00",
         party_size: data.guests || 2,
         notes: data.note.trim() || null,
         items: items.map((d) => ({ menu_item_id: d.id, quantity: cart[d.id] })),
@@ -116,7 +116,7 @@ export function ConfirmationPage({
                 <div>
                   <span style={{ color: "#554D48", display: "block", fontSize: "15px", fontWeight: 600, marginBottom: "4px" }}>Thời gian:</span>
                   <strong style={{ color: "#2A2421", fontSize: "17.5px" }}>{data.date || today}</strong>
-                  <div style={{ color: "#9E3B28", fontWeight: 800, fontSize: "17px", marginTop: "2px" }}>{data.time || "11:00-13:00"}</div>
+                  <div style={{ color: "#9E3B28", fontWeight: 800, fontSize: "17px", marginTop: "2px" }}>{data.time || "12:00-14:00"}</div>
                 </div>
 
                 <div>

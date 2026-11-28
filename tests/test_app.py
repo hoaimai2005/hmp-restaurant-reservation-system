@@ -131,7 +131,7 @@ class TestRestaurantApp(unittest.TestCase):
                     r_asset.close()
             resp.close()
 
-        resp_tables = self.client.get("/api/tables?date=2026-11-15&slot=11:00-13:00")
+        resp_tables = self.client.get("/api/tables?date=2026-11-15&slot=12:00-14:00")
         self.assertEqual(resp_tables.status_code, 200)
         self.assertTrue(resp_tables.get_json()["success"])
         self.assertGreater(len(resp_tables.get_json()["tables"]), 0)
@@ -142,7 +142,7 @@ class TestRestaurantApp(unittest.TestCase):
             t2.status = "OCCUPIED"
             db.session.commit()
 
-        resp_dyn = self.client.get("/api/client/tables?date=2027-01-20&slot=13:00-15:00")
+        resp_dyn = self.client.get("/api/client/tables?date=2027-01-20&slot=14:00-16:00")
         self.assertEqual(resp_dyn.status_code, 200)
         self.assertEqual(len(resp_dyn.get_json()["tables"]), 23)
         sv02 = next(t for t in resp_dyn.get_json()["tables"] if t["table_number"] == "SV-02")
@@ -157,7 +157,7 @@ class TestRestaurantApp(unittest.TestCase):
         # Verify auto table recommendation returns 200 with best_table and no 500 error
         resp_rec = self.client.post(
             "/api/client/tables/recommend",
-            json={"booking_date": "2027-01-20", "time_slot": "13:00-15:00", "guest_count": 4, "preferred_zone": "Sảnh chính"},
+            json={"booking_date": "2027-01-20", "time_slot": "14:00-16:00", "guest_count": 4, "preferred_zone": "Sảnh chính"},
         )
         self.assertEqual(resp_rec.status_code, 200)
         rec_json = resp_rec.get_json()
@@ -227,7 +227,7 @@ class TestRestaurantApp(unittest.TestCase):
             json={
                 "table_id": tbl_no_menu_id,
                 "booking_date": future_dt,
-                "time_slot": "15:00-17:00",
+                "time_slot": "16:00-18:00",
                 "party_size": 2,
                 "customer_name": "Nguyễn Không Món",
                 "customer_phone": "0901234568",
@@ -390,7 +390,7 @@ class TestRestaurantApp(unittest.TestCase):
                 table_id=tbl.id,
                 party_size=4,
                 booking_date=vn_today_str(),
-                time_slot="11:00-13:00",
+                time_slot="12:00-14:00",
                 deposit_amount=100000,
                 booking_status="HOLDING",
                 payment_status="PENDING",
@@ -884,7 +884,7 @@ class TestRestaurantApp(unittest.TestCase):
                 customer_email="sc09@example.com",
                 table_id=old_sc9.id,
                 booking_date="2025-05-01",
-                time_slot="11:00-13:00",
+                time_slot="12:00-14:00",
                 party_size=6,
                 deposit_amount=100000,
                 booking_status="COMPLETED",
@@ -1021,6 +1021,117 @@ class TestRestaurantApp(unittest.TestCase):
             b2_done = Booking.query.filter_by(booking_code="AN56CA27").first()
             self.assertEqual(b2_done.payment_status, "PAID")
             self.assertEqual(b2_done.booking_status, "CONFIRMED")
+
+    def test_09_time_slots_and_top10_menu_items(self):
+        """Verify standardized non-overlapping time slots and Top 10 pre-ordered dishes API."""
+        from backend.system.config.system_constants import STANDARD_TIME_SLOTS
+        from backend.system.models.base_models import Booking, BookingItem, MenuItem, Table
+
+        self.assertEqual(
+            STANDARD_TIME_SLOTS,
+            [
+                "08:00-10:00",
+                "10:00-12:00",
+                "12:00-14:00",
+                "14:00-16:00",
+                "16:00-18:00",
+                "18:00-20:00",
+                "20:00-22:00",
+            ],
+        )
+
+        future_dt = (vn_now_naive() + timedelta(days=5)).strftime("%Y-%m-%d")
+        with self.app.app_context():
+            tbl = Table.query.first()
+            tbl_id = tbl.id
+            menus = MenuItem.query.limit(11).all()
+            self.assertGreaterEqual(len(menus), 6)
+
+            # Reject legacy overlapping slot 11:00-13:00
+            r_bad_slot = self.client.post(
+                "/api/client/bookings",
+                json={
+                    "table_id": tbl_id,
+                    "booking_date": future_dt,
+                    "time_slot": "11:00-13:00",
+                    "party_size": 2,
+                    "customer_name": "Test Slot",
+                    "customer_phone": "0909998877",
+                    "customer_email": "slot@example.com",
+                    "items": [],
+                },
+            )
+            self.assertEqual(r_bad_slot.status_code, 400)
+
+            # Seed CONFIRMED booking vs CANCELLED booking for Top 10 stats
+            b_ok = Booking(
+                booking_code="TOP10OK1",
+                customer_name="Khách Hợp Lệ",
+                customer_phone="0901112233",
+                customer_email="valid@example.com",
+                table_id=tbl_id,
+                booking_date=future_dt,
+                time_slot="12:00-14:00",
+                party_size=4,
+                deposit_amount=200000,
+                booking_status="CONFIRMED",
+                payment_status="PAID",
+            )
+            b_cancel = Booking(
+                booking_code="TOP10CN1",
+                customer_name="Khách Đã Hủy",
+                customer_phone="0901112244",
+                customer_email="cancel@example.com",
+                table_id=tbl_id,
+                booking_date=future_dt,
+                time_slot="14:00-16:00",
+                party_size=4,
+                deposit_amount=200000,
+                booking_status="CANCELLED",
+                payment_status="REFUNDED",
+            )
+            db.session.add_all([b_ok, b_cancel])
+            db.session.flush()
+
+            for idx, m in enumerate(menus):
+                db.session.add(
+                    BookingItem(
+                        booking_id=b_ok.id,
+                        menu_item_id=m.id,
+                        quantity=12 - idx,
+                        unit_price=m.price,
+                        subtotal=m.price * (12 - idx),
+                    )
+                )
+            # Huge quantity on CANCELLED booking must NOT pollute Top 10
+            db.session.add(
+                BookingItem(
+                    booking_id=b_cancel.id,
+                    menu_item_id=menus[-1].id,
+                    quantity=999,
+                    unit_price=menus[-1].price,
+                    subtotal=menus[-1].price * 999,
+                )
+            )
+            db.session.commit()
+
+        # Login as admin and check /api/admin/statistics
+        self.client.post("/admin/login", data={"username": "admin", "password": "Admin@123"}, follow_redirects=True)
+        r_stats = self.client.get("/api/admin/statistics")
+        self.assertEqual(r_stats.status_code, 200)
+        stats_json = r_stats.get_json()
+        self.assertTrue(stats_json["success"])
+        stats_payload = stats_json.get("statistics") or stats_json.get("stats")
+        top_items = stats_payload["top_items"]
+        self.assertLessEqual(len(top_items), 10)
+        self.assertGreater(len(top_items), 0)
+        self.assertIn("rank", top_items[0])
+        self.assertIn("category", top_items[0])
+        self.assertIn("total_qty", top_items[0])
+        self.assertIn("total_amount", top_items[0])
+        self.assertEqual(top_items[0]["rank"], 1)
+        # Ensure cancelled booking's 999 qty didn't push menus[-1] to rank 1
+        self.assertLess(top_items[0]["total_qty"], 999)
 
 
 if __name__ == "__main__":
